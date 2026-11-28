@@ -10,13 +10,13 @@
   "abilities": [],
   "cards": [
     {
-      "id": "stock.sgHBarracksCard.0",
-      "name": "Make Footman",
-      "description": "Source command row sgHBarracksCard[0] using bldg_build_man.",
+      "id": "stock.HumanBarracks.0",
+      "name": "Train unit 0",
+      "description": "Remastered command at RVA 0x004C8760.",
       "race": "Human",
-      "page": "sgHBarracksCard",
+      "page": "HumanBarracks",
       "slot": 0,
-      "icon": "BTN_H_GRUNT_1",
+      "icon": "2",
       "hotkey": "",
       "producer_types": [
         60
@@ -37,14 +37,14 @@
       "lumber_cost": -1,
       "oil_cost": -1,
       "seconds": 1.0,
-      "source_array": "sgHBarracksCard",
+      "source_array": "card_004c8760_06",
       "source_row": 0,
-      "source_callback": "bldg_build_man",
-      "visibility_callback": "bf_gr_ok",
+      "source_callback": "0x000ACD90",
+      "visibility_callback": "0x000E3B00",
       "visibility_parameter": "1",
-      "action_parameter": "H_GRUNT",
-      "tooltip_token": "STR_MAKE_FOOTMAN",
-      "target_mask": "NO_MASK"
+      "action_parameter": "0",
+      "tooltip_token": "283",
+      "target_mask": "0"
     }
   ],
   "triggers": [
@@ -57,7 +57,7 @@
         {
           "kind": "Card Production Active",
           "args": {
-            "card_id": "stock.sgHBarracksCard.0",
+            "card_id": "stock.HumanBarracks.0",
             "producer_reference": "",
             "comparison": "At least",
             "amount": 1

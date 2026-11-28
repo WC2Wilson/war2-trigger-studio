@@ -24,7 +24,7 @@ def defaults(schema) -> dict:
 
 
 def base_payload() -> dict:
-    card = next(item for item in stock_cards() if item["id"] == "stock.sgHBarracksCard.0")
+    card = next(item for item in stock_cards() if item["id"] == "stock.HumanBarracks.0")
     return {
         "schema": "war2-trigger-sidecar", "version": 4, "map_file": "",
         "locations": [], "variables": {}, "timers": {}, "forces": {}, "objectives": {},
@@ -56,10 +56,10 @@ for kind in CARD_CONDITIONS_144:
 
 cards = stock_cards(); enable_cross_faction(cards)
 hotkeys = {
-    "stock.sgHBarracksCard.0": "1", "stock.sgHBarracksCard.1": "2", "stock.sgHBarracksCard.2": "3",
-    "stock.sgHBarracksCard.3": "4", "stock.sgHBarracksCard.4": "5", "stock.sgHBarracksCard.5": "6",
-    "stock.sgOBarracksCard.0": "F1", "stock.sgOBarracksCard.1": "F2", "stock.sgOBarracksCard.2": "F3",
-    "stock.sgOBarracksCard.3": "F4", "stock.sgOBarracksCard.4": "F5", "stock.sgOBarracksCard.5": "F6",
+    "stock.HumanBarracks.0": "1", "stock.HumanBarracks.1": "2", "stock.HumanBarracks.2": "3",
+    "stock.HumanBarracks.3": "4", "stock.HumanBarracks.4": "5", "stock.HumanBarracks.5": "6",
+    "stock.OrcBarracks.0": "F1", "stock.OrcBarracks.1": "F2", "stock.OrcBarracks.2": "F3",
+    "stock.OrcBarracks.3": "F4", "stock.OrcBarracks.4": "F5", "stock.OrcBarracks.5": "F6",
 }
 for card in cards:
     if card["id"] in hotkeys: card["hotkey"] = hotkeys[card["id"]]
@@ -70,20 +70,20 @@ showcase = {
     "triggers": [
         {
             "name": "SHOW HUMAN BARRACKS CARD PAGE", "players": [0], "conditions": [{"kind": "Always", "args": {}}],
-            "actions": [{"kind": "Show Trigger Card Page", "args": {"producer_reference": "", "page": "sgHBarracksCard", "title": "HUMAN UNITS ON EITHER BARRACKS", "seconds": 10}}],
+            "actions": [{"kind": "Show Trigger Card Page", "args": {"producer_reference": "", "page": "HumanBarracks", "title": "HUMAN UNITS ON EITHER BARRACKS", "seconds": 10}}],
             "preserved": False, "enabled": True, "comment": "Select a Human Barracks or Orc Barracks before starting. Cross-faction producer IDs are already enabled.",
             "condition_mode": "All", "start_delay": 0.0, "repeat_interval": 1.0, "max_runs": 1,
         },
         {
             "name": "FOOTMAN CARD CLICK EVENT", "players": [0],
-            "conditions": [{"kind": "Card Clicked", "args": {"card_id": "stock.sgHBarracksCard.0", "comparison": "At least", "amount": 1, "negate": False}}],
+            "conditions": [{"kind": "Card Clicked", "args": {"card_id": "stock.HumanBarracks.0", "comparison": "At least", "amount": 1, "negate": False}}],
             "actions": [{"kind": "Display Text", "args": {"text": "The Footman source card fired as a trigger."}}],
             "preserved": True, "enabled": True, "comment": "The same event works when an Orc Barracks trains the Human unit through the cross-faction card.",
             "condition_mode": "All", "start_delay": 0.0, "repeat_interval": 0.25, "max_runs": 0,
         },
         {
             "name": "FOOTMAN CROSS-FACTION FINISHED", "players": [0],
-            "conditions": [{"kind": "Card Production Finished", "args": {"card_id": "stock.sgHBarracksCard.0", "comparison": "At least", "amount": 1, "negate": False}}],
+            "conditions": [{"kind": "Card Production Finished", "args": {"card_id": "stock.HumanBarracks.0", "comparison": "At least", "amount": 1, "negate": False}}],
             "actions": [{"kind": "Display Text", "args": {"text": "Footman card production finished."}}],
             "preserved": True, "enabled": True, "comment": "Native production is used when accepted; otherwise the authored timed fallback creates the unit and emits this event.",
             "condition_mode": "All", "start_delay": 0.0, "repeat_interval": 0.25, "max_runs": 0,

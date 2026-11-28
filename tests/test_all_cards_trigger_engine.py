@@ -21,25 +21,25 @@ from ultimate_features import SPELL_BITS, UPGRADE_ROWS
 class AllCardsTriggerEngineTests(unittest.TestCase):
     def test_complete_source_catalog_is_portable(self) -> None:
         cards = stock_cards()
-        self.assertEqual(418, len(cards))
-        self.assertEqual(418, len({card["id"] for card in cards}))
+        self.assertEqual(369, len(cards))
+        self.assertEqual(369, len({card["id"] for card in cards}))
         self.assertEqual([], validate_cards(cards))
         actions = {card["action"] for card in cards}
         self.assertTrue({"Source Callback", "Train Unit", "Build Structure", "Research Spell", "Research Upgrade", "Upgrade Building", "Cast Native Spell"}.issubset(actions))
 
     def test_cross_faction_expands_units_buildings_and_spell_cards(self) -> None:
         cards = stock_cards(); changed = enable_cross_faction(cards)
-        self.assertGreater(changed, 400)
+        self.assertGreater(changed, 300)
         by_id = {card["id"]: card for card in cards}
-        self.assertEqual([60, 61], by_id["stock.sgHBarracksCard.0"]["producer_types"])
-        self.assertEqual([60, 61], by_id["stock.sgOBarracksCard.0"]["producer_types"])
-        self.assertEqual([80, 81], by_id["stock.sgHWTowerCard.1"]["producer_types"])
-        self.assertIn(11, by_id["stock.sgHWizardCard.3"]["producer_types"])
-        self.assertTrue(by_id["stock.sgHWizardCard.3"]["allow_cross_faction"])
+        self.assertEqual([60, 61], by_id["stock.HumanBarracks.0"]["producer_types"])
+        self.assertEqual([60, 61], by_id["stock.OrcBarracks.0"]["producer_types"])
+        self.assertEqual([80, 81], by_id["stock.MageTower.1"]["producer_types"])
+        self.assertIn(11, by_id["stock.Mage.3"]["producer_types"])
+        self.assertTrue(by_id["stock.Mage.3"]["allow_cross_faction"])
         self.assertEqual([], validate_cards(cards))
 
     def test_schema_v4_roundtrip_and_v3_compatibility(self) -> None:
-        card = next(card for card in stock_cards() if card["id"] == "stock.sgHBarracksCard.0")
+        card = next(card for card in stock_cards() if card["id"] == "stock.HumanBarracks.0")
         scenario = Scenario(cards=[card], triggers=[Trigger(name="Card", players=[0], conditions=[Clause("Always", {})], actions=[Clause("Activate Card", {"card_id": card["id"], "producer_reference": ""})])])
         self.assertEqual([], scenario.validate())
         with tempfile.TemporaryDirectory() as folder:
@@ -63,7 +63,7 @@ class AllCardsTriggerEngineTests(unittest.TestCase):
 
     def test_full_showcase_validates(self) -> None:
         showcase = Scenario.load(ROOT / "examples" / "All_Cards_Cross_Faction_Showcase_1.44.w2trig.json")
-        self.assertEqual(418, len(showcase.cards))
+        self.assertEqual(369, len(showcase.cards))
         self.assertEqual([], showcase.validate())
 
 

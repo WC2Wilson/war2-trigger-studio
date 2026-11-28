@@ -57,7 +57,7 @@ class CardEditDialog(tk.Toplevel):
 
     def _build_source(self, page: ttk.Frame) -> None:
         for row,item in enumerate((("source_array","Source card array"),("source_row","Source row"),("source_callback","Source action callback"),("visibility_callback","Source visibility callback"),("visibility_parameter","Visibility parameter"),("action_parameter","Action parameter"),("tooltip_token","Tooltip token"),("target_mask","Target mask"))): self._entry(page,row,*item)
-        ttk.Label(page,text="Metadata is retained for all 418 source rows. It is documentation and routing data; Trigger Studio does not jump to an unverified modern callback address.",foreground=MUTED,wraplength=720,justify="left").grid(row=8,column=0,columnspan=2,sticky="w",pady=(16,0)); page.columnconfigure(1,weight=1)
+        ttk.Label(page,text="Metadata is retained for all 369 native records. It is documentation and routing data; Trigger Studio does not jump to an unverified modern callback address.",foreground=MUTED,wraplength=720,justify="left").grid(row=8,column=0,columnspan=2,sticky="w",pady=(16,0)); page.columnconfigure(1,weight=1)
 
     def _accept(self) -> None:
         raw = {key: var.get() for key,var in self.vars.items()}
@@ -80,7 +80,7 @@ class CardManagerDialog(tk.Toplevel):
         widths=(180,65,140,45,120,120,190,45)
         for key,label,width in zip(columns,labels,widths): self.tree.heading(key,text=label); self.tree.column(key,width=width,stretch=key in {"name","payload"})
         scroll=ttk.Scrollbar(box,orient="vertical",command=self.tree.yview); self.tree.configure(yscrollcommand=scroll.set); self.tree.pack(side="left",fill="both",expand=True); scroll.pack(side="right",fill="y"); self.tree.bind("<Double-1>",lambda _e:self._edit())
-        ttk.Label(outer,text="Full Source Catalog imports 61 arrays / 418 rows. Enable Human ↔ Orc adds opposite-race producers and turns on the safe fallback policy.",foreground=MUTED,wraplength=1000,justify="left").pack(fill="x",pady=(8,0)); self._refresh()
+        ttk.Label(outer,text="Full Source Catalog imports 58 layouts / 369 records. Enable Human ↔ Orc adds opposite-race producers and turns on the safe fallback policy.",foreground=MUTED,wraplength=1000,justify="left").pack(fill="x",pady=(8,0)); self._refresh()
 
     def _cards(self) -> list[dict[str,Any]]: return self.scenario.cards
     def _index(self) -> int | None:

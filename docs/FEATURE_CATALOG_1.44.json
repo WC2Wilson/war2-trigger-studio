@@ -35211,7 +35211,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -35244,7 +35244,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -35277,7 +35277,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -35301,7 +35301,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -35325,7 +35325,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60019,7 +60019,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60073,7 +60073,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60136,7 +60136,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60199,7 +60199,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60253,7 +60253,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60307,7 +60307,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60361,7 +60361,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60424,7 +60424,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."
@@ -60487,7 +60487,7 @@
           "key": "card_id",
           "label": "Card ID",
           "type": "text",
-          "default": "stock.sgHBarracksCard.0",
+          "default": "stock.HumanBarracks.0",
           "optional": false,
           "choices": [],
           "help": "Stable ID from Tools -> All Cards Trigger Engine."

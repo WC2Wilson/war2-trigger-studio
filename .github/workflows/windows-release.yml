@@ -31,6 +31,8 @@ jobs:
       - name: Build Trigger Studio
         shell: pwsh
         run: |
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { throw "Regression tests failed" }
           pyinstaller --noconfirm --clean --onefile --windowed --name War2TriggerStudio --add-data "data;data" --add-data "docs;docs" --add-data "examples;examples" app.py
           Get-FileHash dist\War2TriggerStudio.exe -Algorithm SHA256 | Format-List
 
@@ -38,14 +40,26 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v1.44.0
-          TITLE: Warcraft II Trigger Studio 1.44 - Windows EXE
+          TAG: v1.44.1
+          TITLE: Warcraft II Trigger Studio 1.44.1 - Windows EXE
         run: |
           $asset = "dist\War2TriggerStudio.exe"
-          $notes = "Portable 32-bit Windows executable for Trigger Studio 1.44, including the Custom Ability Engine and All Cards Trigger Engine. Built from repository source."
+          $notes = "Portable Windows build with the updated numeric Remastered card catalog, regenerated examples, Custom Ability Engine and All Cards Trigger Engine."
           gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $env:TAG $asset --clobber --repo $env:GITHUB_REPOSITORY
           } else {
             gh release create $env:TAG $asset --target $env:GITHUB_SHA --title $env:TITLE --notes $notes --repo $env:GITHUB_REPOSITORY
+          }
+      - name: Retire superseded release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.44.1 --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw "Replacement release missing" }
+          gh release view v1.44.0 --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release delete v1.44.0 --cleanup-tag --yes --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -ne 0) { throw "Old release removal failed" }
           }

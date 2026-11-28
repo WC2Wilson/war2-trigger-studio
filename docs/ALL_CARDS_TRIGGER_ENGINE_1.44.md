@@ -1,10 +1,14 @@
 # All Cards Trigger Engine 1.44
 
-Trigger Studio 1.44 turns the Warcraft II source command-card catalog into portable trigger definitions. Open **Tools → All Cards Trigger Engine** or click **Cards** on the toolbar.
+Trigger Studio 1.44 imports Remastered command records into portable trigger definitions. Open **Tools → All Cards Trigger Engine** or click **Cards** on the toolbar.
+
+## Catalog provenance
+
+The earlier source-derived catalog has been withdrawn. The current data is a numeric extraction from the installed Remastered 1.0.2.2818 executable, with independently assigned labels. Existing projects using older card IDs may require manual migration; the previous row indexes do not always match current native records.
 
 ## Importing every card
 
-Click **Add Full Source Catalog**. The editor imports 61 source card arrays containing 418 rows. Every definition retains:
+Click **Add Full Source Catalog**. The editor imports 58 native card layouts containing 369 distinct records. Every definition retains:
 
 - source array and row;
 - source race and producer unit/building IDs;
@@ -17,13 +21,13 @@ The imported action mix is:
 
 | Trigger-card action | Rows | Runtime behavior |
 |---|---:|---|
-| Source Callback | 277 | Emits `Card Clicked`; a trigger decides what happens. No unverified callback address is called. |
+| Source Callback | 222 | Emits `Card Clicked`; a trigger decides what happens. No unverified callback address is called. |
 | Train Unit | 32 | Attempts verified native production, then the authored cross-faction fallback when enabled. |
 | Build Structure | 32 | Starts Trigger Studio's validated placement surface. |
 | Research Spell | 16 | Attempts native research, then sets the verified spell progression bit after a timed fallback. |
 | Research Upgrade | 32 | Attempts native research, then advances the verified technology row after a timed fallback. |
 | Upgrade Building | 8 | Uses native production only; an unverified replacement fallback is not guessed. |
-| Cast Native Spell | 21 | Uses the Custom Ability target picker and verified native spell dispatch. |
+| Cast Native Spell | 27 | Uses the Custom Ability target picker and verified native spell dispatch. |
 
 ## Human and Orc cross-faction cards
 
@@ -38,11 +42,11 @@ Examples:
 - Church and Altar of Storms receive each other's cleric and spell-research cards.
 - Mage and Death Knight card groups may expose each other's native spell cards through the wrong-caster override.
 
-`examples/All_Cards_Cross_Faction_Showcase_1.44.w2trig.json` already contains the complete 418-card expanded catalog.
+`examples/All_Cards_Cross_Faction_Showcase_1.44.w2trig.json` already contains the complete 369-card expanded catalog.
 
 ## Production policy
 
-For unit, research, and building-upgrade cards, the engine first calls the verified `bldg_build_start` path. Warcraft owns its normal cost, prerequisites, busy state, progress, cancellation, and completion when that call succeeds.
+For unit, research, and building-upgrade cards, the engine first calls the verified native production path. Warcraft owns its normal cost, prerequisites, busy state, progress, cancellation, and completion when that call succeeds.
 
 If Warcraft rejects a unit or research pairing and **Allow cross-faction fallback** is enabled, Trigger Studio:
 
@@ -58,7 +62,7 @@ Cross-faction building upgrades have no trigger-owned replacement fallback. If n
 
 ## Native spell cards
 
-Imported `order_spell` rows become `Cast Native Spell` cards. Point/unit targeting uses the same local target picker as the Custom Ability Engine. When cross-faction is enabled, the generated internal spell ability explicitly allows a non-stock caster; without that flag, the normal caster family check remains in force.
+Imported records using the native spell callback become `Cast Native Spell` cards. Point/unit targeting uses the same local target picker as the Custom Ability Engine. When cross-faction is enabled, the generated internal spell ability explicitly allows a non-stock caster; without that flag, the normal caster family check remains in force.
 
 Warcraft still owns the native spell handler, mana payment, projectiles, damage, status, scoring, and cleanup. The command-card layer does not patch a guessed modern callback object.
 

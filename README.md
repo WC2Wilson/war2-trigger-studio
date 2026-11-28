@@ -44,3 +44,7 @@ The complete first-use walkthrough is in [`docs/GETTING_STARTED.md`](docs/GETTIN
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+## Native card catalog update
+
+The earlier source-derived card catalog has been withdrawn. Current stock cards use the 369 distinct native command records extracted from Remastered 1.0.2.2818. The examples have been regenerated with descriptive IDs; legacy stock card IDs are not automatically remapped.

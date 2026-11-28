@@ -1235,7 +1235,7 @@ class App(tk.Tk):
             "Warcraft II Trigger Studio 1.44.0\n\n"
             "Runtime trigger authoring for Warcraft II Remastered.\n"
             "Custom Ability Engine: targeted casts, effects, costs, cooldowns, charges, hotkeys, and trigger-owned AI.\n"
-            "All Cards Trigger Engine: 418 source rows, card events, and Human/Orc cross-faction production and spells.\n"
+            "All Cards Trigger Engine: 369 native records, card events, and Human/Orc cross-faction production and spells.\n"
             "Capital M = multiplayer-eligible primitive.\n"
             "AUTO Attach + Start remains enabled by default; manual controls remain authoritative.\n\n"
             "Editable source is included with this release.",

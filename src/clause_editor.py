@@ -4992,7 +4992,7 @@ KIND_HELP.update({
 })
 
 # ---------------------------------------------------------------------------
-# 1.44 All Cards Trigger Engine. Scenario.cards may contain the complete 418-row
+# 1.44 All Cards Trigger Engine. Scenario.cards may contain the complete 369-record
 # source catalog plus any custom definitions. Card input/timing is deliberately
 # local/caution and carries no multiplayer-safe badge.
 CARD_CONDITIONS_144 = (
@@ -5009,7 +5009,7 @@ CONDITIONS.extend(CARD_CONDITIONS_144); ACTIONS.extend(CARD_ACTIONS_144)
 CONDITION_CATEGORIES["Trigger command cards 1.44"] = CARD_CONDITIONS_144
 ACTION_CATEGORIES["All Cards Trigger Engine 1.44"] = CARD_ACTIONS_144
 
-_CARD_ID = (_field("card_id", "Card ID", "text", "stock.sgHBarracksCard.0", help="Stable ID from Tools -> All Cards Trigger Engine."),)
+_CARD_ID = (_field("card_id", "Card ID", "text", "stock.HumanBarracks.0", help="Stable ID from Tools -> All Cards Trigger Engine."),)
 _CARD_PRODUCER = _CARD_ID + (_field("producer_reference", "Producer unit reference", "text", "", help="Leave blank to use the first locally selected producer.", optional=True),)
 _CARD_EVENT = _CARD_ID + COUNT_FIELDS
 CONDITION_SCHEMAS.update({
